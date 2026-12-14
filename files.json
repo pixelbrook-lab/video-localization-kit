@@ -3,23 +3,27 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "6f1b4ddbdb5a346ca12b218f604be986aa830e5e6dfb57b03b39771ec3dc0f76"
+      "sha256": "60fdaaddaabe6e8b75a3e645a0e7d61535c98d104178051b35d0888de6425199"
     },
     {
       "path": "START_HERE.md",
-      "sha256": "07dc26b42dda99b29c0a5890c4157d20fbcbf65dbc34fcfd7d112b5121c00e67"
+      "sha256": "9f6603275b8144f78bded6c082c18690412f4d477d761d2bffe3bf9e5d25c76c"
     },
     {
       "path": "PRIVACY.md",
-      "sha256": "d7a4c2a1caad55aa5349d7195d9facf8ad7455753a2cda9c6a45d2fc704dfa89"
+      "sha256": "c2333810d275e0b31763c1268488dbaac8aa28ddb8a3e259a20ec74b820aba07"
+    },
+    {
+      "path": "THIRD_PARTY.md",
+      "sha256": "c7003138136c69e45e6eb60a79221ee128133429c094658e5816b466fb1f9303"
     },
     {
       "path": "TOOLS.md",
-      "sha256": "feaa07d5662e812d0aca3a08d18889064c155f4fa784f0a2f840225b3c4ce3d1"
+      "sha256": "7e3458912c60fbcf2ec677db1fea1bdde9ca2fb6a43202bf2a3e5ce47203cb60"
     },
     {
       "path": "docs/how-it-works.md",
-      "sha256": "567c29d342198fb06d150931581cfc09113b7099801a16e2d0c6c090b65326b6"
+      "sha256": "0949ac478cf76212aa5188cbd4fb36ef938a96cc66f831c5415483ff6c131f90"
     },
     {
       "path": "docs/demo.png",

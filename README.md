@@ -6,7 +6,7 @@
 >
 > 本项目在这套环境下完成开发和验收。其他模型、Agent 或 Harness（智能体运行框架）尚未验证，请自行测试，欢迎[反馈结果](https://github.com/pixelbrook-lab/video-localization-kit/issues)。工具包不指定或切换你的对话模型。安装自检通过，也要另验任务分流、翻译和审片效果。
 
-[**下载 Windows x64 安装包**](https://github.com/pixelbrook-lab/video-localization-kit/releases/latest/download/VLKit-Windows-x64.zip)　·　[安装与离线准备](START_HERE.md)　·　[命令手册](TOOLS.md)　·　[实现原理](docs/how-it-works.md)　·　[隐私与许可](PRIVACY.md)
+[**下载完整离线版**](https://github.com/pixelbrook-lab/video-localization-kit/releases/latest/download/VLKit-Windows-x64-Offline.zip)　·　[下载轻量联网版](https://github.com/pixelbrook-lab/video-localization-kit/releases/latest/download/VLKit-Windows-x64.zip)　·　[安装说明](START_HERE.md)　·　[命令手册](TOOLS.md)　·　[实现原理](docs/how-it-works.md)
 
 ![VLKit 合成演示。左图的主对白位于底部，插话单独放在上方。右图的顶部短注解释日语双关。](docs/demo.png)
 
@@ -14,13 +14,20 @@
 
 ## 第一次使用
 
-需要 Windows 10 或 11 x64、64 位 PowerShell 5.1 或 7，以及能操作本机的 Codex。首次联网安装下载约 **528 MiB**，建议预留 **3 GB** 空间。无需预装 Python、FFmpeg 或独立显卡。安装器不包含 Codex 客户端或翻译大模型。
+需要 Windows 10 或 11 x64、64 位 PowerShell 5.1 或 7，以及能操作本机的 Codex。建议预留 **3 GB** 空间。无需预装 Python、FFmpeg 或独立显卡。两个安装包任选一个。
+
+| Windows x64 发行包 | 适用场景 | 核对下载 |
+|---|---|---|
+| [完整离线版](https://github.com/pixelbrook-lab/video-localization-kit/releases/latest/download/VLKit-Windows-x64-Offline.zip) · 约 553 MiB | 已带齐 39 项依赖、模型、字体及许可资料。适合换机或网络受限的电脑 | [离线版 SHA-256](https://github.com/pixelbrook-lab/video-localization-kit/releases/latest/download/SHA256SUMS-Offline.txt) |
+| [轻量联网版](https://github.com/pixelbrook-lab/video-localization-kit/releases/latest/download/VLKit-Windows-x64.zip) · 约 278 KiB | 首次安装时下载约 528 MiB 的依赖，可复用已校验的缓存 | [联网版 SHA-256](https://github.com/pixelbrook-lab/video-localization-kit/releases/latest/download/SHA256SUMS.txt) |
+
+**离线版完整解压后直接运行 `.\setup.ps1`。** 安装器自动识别同目录下的 `payload`。也可以显式运行 `.\setup.ps1 -Offline`。离线范围包括本地工具、语音模型和样片自检。Codex 客户端与翻译大模型由使用者提供，在线服务仍需要联网。
 
 **交给 Agent 安装**　下载上方 ZIP，把文件路径连同这句话发给 Codex。
 
 > 请完整解压这个 ZIP，按 START_HERE.md 在当前用户下安装两套技能、配套工具和模型，建立影视汉化专用工作区。完成样片自检与技能发现检查后，告诉我工作区位置。在这里我只发视频就按简中汉化处理，已有工程先续做，有明确要求时按本次要求来。
 
-**自己安装**　从 [Releases](https://github.com/pixelbrook-lab/video-localization-kit/releases/latest) 下载 ZIP 和 SHA256SUMS.txt，核对散列，在解压目录运行下面的命令。
+**自己安装**　从 [Releases](https://github.com/pixelbrook-lab/video-localization-kit/releases/latest) 下载 ZIP 和对应的校验文件，按[安装说明](START_HERE.md)核对散列，在解压目录运行下面的命令。
 
 ~~~powershell
 .\setup.ps1
@@ -82,7 +89,7 @@ flowchart TD
 - [安装与迁移](START_HERE.md) 包含无人值守参数、离线缓存、冲突处理与卸载。
 - [命令手册](TOOLS.md) 给出从查轨到质检的示例和各组件来源。
 - [核心实现](docs/how-it-works.md) 解释时间轴判断、工程续做、原声边界和复验方法。
-- [隐私与第三方许可](PRIVACY.md) 说明哪些输出可能包含台词、路径或原声，哪些内容不应公开。
+- [隐私](PRIVACY.md)说明哪些输出可能包含台词、路径或原声。[第三方组件](THIRD_PARTY.md)列出离线版包含的材料、许可和源码位置。
 - [开发与测试](https://github.com/pixelbrook-lab/video-localization-kit/blob/main/CONTRIBUTING.md) 包含无需影片的回归测试和发行包构建方法。
 
 仅处理有权使用的素材。字幕程序在本机运行，在线 Agent 收到的文本、画面和其它输入仍受所用平台的数据政策约束。

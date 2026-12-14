@@ -1,6 +1,7 @@
 README.md
 START_HERE.md
 PRIVACY.md
+THIRD_PARTY.md
 TOOLS.md
 docs/how-it-works.md
 docs/demo.png

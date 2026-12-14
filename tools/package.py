@@ -4,12 +4,15 @@ import argparse
 import hashlib
 import json
 import shutil
+import sys
 import zipfile
 from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
 LIST = ROOT / "tools/package-files.txt"
 PUBLIC = "VLKit-Windows-x64.zip"
+OFFLINE = "VLKit-Windows-x64-Offline.zip"
+MATERIALS = ROOT / "tools/offline-materials.json"
 LOCAL = "VLKit-Private-Offline-Windows-x64.zip"
 
 
@@ -80,11 +83,66 @@ def cache_items(cache):
         yield "payload/" + name, file
 
 
-def pack(files, dest, local):
-    name = LOCAL if local else PUBLIC
+def public_materials(folder, download=False):
+    """Keep notices, model cards and selected upstream source archives outside payload/."""
+    rows = json.loads(MATERIALS.read_text(encoding="utf8"))
+    if not rows:
+        raise ValueError("Missing upstream materials list")
+    yield "third-party/manifest.json", MATERIALS
+    seen = set()
+    for row in rows:
+        name = row["path"]
+        part = PurePosixPath(name)
+        if (
+            len(part.parts) != 2
+            or part.parts[0] not in {"licenses", "source", "model-cards"}
+            or part.as_posix() != name
+            or part.name in (".", "..")
+            or ":" in name
+            or "\\" in name
+            or name.casefold() in seen
+        ):
+            raise ValueError("Invalid upstream material name")
+        seen.add(name.casefold())
+        path = folder / part
+        if path.is_symlink() or path.resolve() != folder.resolve() / part:
+            raise ValueError(f"Expected regular files for {name}")
+        if download and not path.exists():
+            sys.path.insert(0, str(ROOT))
+            try:
+                from runtime import fetch
+            finally:
+                sys.path.pop(0)
+            path.parent.mkdir(exist_ok=True, parents=True)
+            fetch(
+                path.parent,
+                False,
+                dict(name=part.name, size=row["bytes"], urls=[row["url"]], sha256=row["sha256"]),
+            )
+        if (
+            not path.is_file()
+            or path.stat().st_size != row["bytes"]
+            or digest(path) != row["sha256"]
+        ):
+            raise ValueError(f"Missing or corrupt upstream material: {name}")
+        yield "third-party/" + name, path
+
+
+def pack(files, dest, local, *, offline=False):
+    if local and offline:
+        raise ValueError("Choose a single archive type")
+    name = OFFLINE if offline else LOCAL if local else PUBLIC
+    if len({key.casefold() for key, _ in files}) != len(files):
+        raise ValueError("Duplicate archive entry")
     dest.mkdir(parents=True, exist_ok=True)
     target = dest / name
-    checksum = dest / ("SHA256SUMS-private.txt" if local else "SHA256SUMS.txt")
+    checksum = dest / (
+        "SHA256SUMS-Offline.txt"
+        if offline
+        else "SHA256SUMS-private.txt"
+        if local
+        else "SHA256SUMS.txt"
+    )
     if target.exists() or checksum.exists():
         raise FileExistsError("Please use an empty output directory")
     with zipfile.ZipFile(target, "x") as archive:
@@ -93,7 +151,9 @@ def pack(files, dest, local):
             info.create_system = 3
             info.external_attr = 0o100644 << 16
             info.compress_type = (
-                zipfile.ZIP_STORED if key.startswith("payload/") else zipfile.ZIP_DEFLATED
+                zipfile.ZIP_STORED
+                if key.startswith(("payload/", "third-party/source/"))
+                else zipfile.ZIP_DEFLATED
             )
             with archive.open(info, "w") as out, path.open("rb") as src:
                 shutil.copyfileobj(src, out, 1024 * 1024)
@@ -112,12 +172,28 @@ def main():
         "--refresh", action="store_true", help="regenerate files.json after reviewing source edits"
     )
     p.add_argument("--out", type=Path, help="empty directory for the new archive and checksums")
-    p.add_argument(
+    modes = p.add_mutually_exclusive_group()
+    modes.add_argument(
         "--private-cache", type=Path, help="build a local-only archive with verified dependencies"
     )
+    modes.add_argument(
+        "--offline-cache",
+        type=Path,
+        help="public offline ZIP with dependencies and distribution materials",
+    )
+    p.add_argument("--materials", type=Path, help="directory of verified source and license files")
+    p.add_argument(
+        "--fetch-materials",
+        action="store_true",
+        help="download missing distribution materials from pinned URLs",
+    )
     a = p.parse_args()
-    if a.private_cache and not a.out:
-        p.error("--private-cache requires --out")
+    if (a.private_cache or a.offline_cache) and not a.out:
+        p.error("cache options require --out")
+    if a.offline_cache and not a.materials:
+        p.error("--offline-cache requires --materials")
+    if (a.materials or a.fetch_materials) and not a.offline_cache:
+        p.error("material options require --offline-cache")
     files = inputs()
     record = ROOT / "files.json"
     expected = manifest(files)
@@ -128,10 +204,13 @@ def main():
     print(f"{len(files)} installer files verified")
     if a.out:
         files.append(("files.json", record))
+        if a.private_cache or a.offline_cache:
+            files.extend(cache_items(a.private_cache or a.offline_cache))
+        if a.offline_cache:
+            files.extend(public_materials(a.materials, a.fetch_materials))
         if a.private_cache:
-            files.extend(cache_items(a.private_cache))
             print("Private cache selected. Do not publish this ZIP.")
-        pack(files, a.out, a.private_cache is not None)
+        pack(files, a.out, a.private_cache is not None, offline=a.offline_cache is not None)
 
 
 if __name__ == "__main__":

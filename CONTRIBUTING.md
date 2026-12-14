@@ -38,7 +38,7 @@ ruff format --isolated --target-version py312 --line-length 100 --check .
 
 ## 构建发行包
 
-1. 审查源码改动与 `tools/package-files.txt`。只能列出已核验的交付文件。不要按目录递归打包。不要放入真实视频、字幕、模型、运行库、路径记录或日志。
+1. 审查源码改动与 `tools/package-files.txt`。源码清单只列已审阅的项目文件。不要递归打包整个目录。真实视频、成品字幕、路径记录和日志不属于任何发行包。离线版另有固定的依赖清单。
 2. 维护依赖时校对各发布源、授权、文件长度和 SHA-256。Python 引导散列还要与 setup.ps1 一致。不要在出现下载错误时直接把本地文件的新散列设为可信值。
 3. 运行以下命令。`--refresh` 会改写安装清单，正常验收不要加此参数。每次打包使用新的输出目录。
 
@@ -49,9 +49,20 @@ python -B tools/package.py --out dist
 ~~~
 
 4. 对源码树、暂存内容、提交记录和解压后的安装包分别做敏感信息检查。核对作者邮箱和远端目标。请保留 LF 换行，PowerShell 安装器使用 UTF-8 BOM。
-5. 从打好的 ZIP 解压到空目录实测，检查工具和工作区，再验证复装及同名冲突。公开附件只有 `VLKit-Windows-x64.zip` 和 `SHA256SUMS.txt`，源码由 GitHub 自动提供。发布后通过匿名访问下载并重算散列。
+5. 从打好的 ZIP 解压到空目录实测，检查工具和工作区，再验证复装及同名冲突。联网版对应 `VLKit-Windows-x64.zip` 与 `SHA256SUMS.txt`。离线版对应 `VLKit-Windows-x64-Offline.zip` 与 `SHA256SUMS-Offline.txt`。源码归档由 GitHub 自动提供。发布后分别通过匿名访问下载并重算散列。
 
-## 本地离线 ZIP
+## 公开离线版
+
+从仓库根目录在联网机器上准备缓存及[第三方资料](THIRD_PARTY.md)。第一次执行需要 Python 3.12 和 64 位 PowerShell。各下载由独立清单控制，未列出的文件不会进入离线包。
+
+~~~powershell
+.\setup.ps1 -DownloadOnly -CacheDir ".\payload"
+python -B tools/package.py --offline-cache ".\payload" --materials ".\upstream" --fetch-materials --out ".\dist-offline"
+~~~
+
+`--fetch-materials` 只负责补齐 `tools/offline-materials.json` 中的许可、模型说明与相关源代码包。已经准备好时可去掉该参数，构建时不再获取网络文件。`--offline-cache` 校验项目 `files.json` 和 `dependencies.lock.json`。材料缺失、校验不符或链接越界时终止打包。发布前复核上游许可和来源链接，并测试不依赖系统 Python 与 FFmpeg 的安装、工作区分流和渲染。
+
+## 仅供本机的缓存快照
 
 先按 [START_HERE.md](START_HERE.md) 准备本机 `payload`，然后使用完整源码树执行下列命令。
 
@@ -59,4 +70,4 @@ python -B tools/package.py --out dist
 python -B tools/package.py --private-cache ".\payload" --out ".\dist-local"
 ~~~
 
-本地包名为 `VLKit-Private-Offline-Windows-x64.zip`，校验文件名为 `SHA256SUMS-private.txt`。脚本逐项核对依赖锁定清单，仅放入清单要求的下载文件。它只适用于有权使用这些组件的本地设备。不要把该目录、私有 ZIP 或缓存上传到公共仓库。
+本地包名为 `VLKit-Private-Offline-Windows-x64.zip`，校验文件名为 `SHA256SUMS-private.txt`。此兼容选项不附带公开离线版的补充许可与源码资料。不要把该快照、工作目录或整个缓存上传到公共仓库。

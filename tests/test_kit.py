@@ -1,6 +1,7 @@
 """Use synthetic text only. No network, FFmpeg, Codex, models, or third-party Python modules."""
 
 import hashlib
+import importlib.util
 import json
 import subprocess
 import sys
@@ -169,6 +170,47 @@ class KitTest(unittest.TestCase):
             VL, "notes", src, self.store("early.json", [note]), "--out", "early.ass", expect=2
         )
         self.assertFalse((self.ws / "early.ass").exists())
+
+    def package_module(self):
+        spec = importlib.util.spec_from_file_location("kit_package", PACK)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+
+    def test_offline_materials_use_only_pinned_files(self):
+        package = self.package_module()
+        docs = self.ws / "docs"
+        (docs / "licenses").mkdir(parents=True)
+        notice = docs / "licenses/notice.txt"
+        notice.write_bytes(b"example")
+        (docs / "local.txt").write_bytes(b"must stay local")
+        row = dict(path="licenses/notice.txt", bytes=7, sha256=digest(notice))
+        package.MATERIALS = self.store("materials.json", [row])
+        items = list(package.public_materials(docs))
+        self.assertEqual(
+            [n for n, _ in items], ["third-party/manifest.json", "third-party/licenses/notice.txt"]
+        )
+        notice.write_bytes(b"changed")
+        with self.assertRaises(ValueError):
+            list(package.public_materials(docs))
+        row["path"] = "../local.txt"
+        self.store("materials.json", [row])
+        with self.assertRaises(ValueError):
+            list(package.public_materials(docs))
+
+    def test_offline_archive_and_checksum_are_separate(self):
+        package = self.package_module()
+        out = self.ws / "out"
+        files = [("data.txt", self.store("data.txt", {"example": True}))]
+        package.pack(files, out, False, offline=True)
+        archive = out / "VLKit-Windows-x64-Offline.zip"
+        checksum = out / "SHA256SUMS-Offline.txt"
+        self.assertEqual(checksum.read_text().strip(), digest(archive) + "  " + archive.name)
+        self.assertFalse((out / "SHA256SUMS.txt").exists())
+        with self.assertRaises(FileExistsError):
+            package.pack(files, out, False, offline=True)
+        with self.assertRaises(ValueError):
+            package.pack(files + files, self.ws / "other", False, offline=True)
 
     def test_no_unreviewed_media_in_installer(self):
         produced = self.ws / "out"

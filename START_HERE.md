@@ -12,11 +12,19 @@
 
 ## 1　取得并校验文件
 
-从 [GitHub Releases](https://github.com/pixelbrook-lab/video-localization-kit/releases/latest) 下载 `VLKit-Windows-x64.zip` 和 `SHA256SUMS.txt` 到同一目录。在这个目录启动 64 位 PowerShell。下面的脚本比较校验值后，将文件解压到新的安装源目录。安装源与实际工作区分开。
+在 [GitHub Releases](https://github.com/pixelbrook-lab/video-localization-kit/releases/latest) 选择一组 ZIP 和校验文件，存入同一目录。
+
+| 版本 | 安装包 | 配套校验文件 |
+|---|---|---|
+| 完整离线版 | [VLKit-Windows-x64-Offline.zip](https://github.com/pixelbrook-lab/video-localization-kit/releases/latest/download/VLKit-Windows-x64-Offline.zip) | [SHA256SUMS-Offline.txt](https://github.com/pixelbrook-lab/video-localization-kit/releases/latest/download/SHA256SUMS-Offline.txt) |
+| 轻量联网版 | [VLKit-Windows-x64.zip](https://github.com/pixelbrook-lab/video-localization-kit/releases/latest/download/VLKit-Windows-x64.zip) | [SHA256SUMS.txt](https://github.com/pixelbrook-lab/video-localization-kit/releases/latest/download/SHA256SUMS.txt) |
+
+在该目录启动 64 位 PowerShell。下面的脚本优先选择离线版，核对校验值后解压到新目录。安装源与实际工作区分开。
 
 ~~~powershell
-$zip = (Resolve-Path -LiteralPath ".\VLKit-Windows-x64.zip").Path
-$expected = ((Get-Content -LiteralPath ".\SHA256SUMS.txt" -Raw).Trim() -split '\s+')[0]
+$suffix = if (Test-Path -LiteralPath ".\VLKit-Windows-x64-Offline.zip") { "-Offline" } else { "" }
+$zip = (Resolve-Path -LiteralPath ".\VLKit-Windows-x64$suffix.zip").Path
+$expected = ((Get-Content -LiteralPath ".\SHA256SUMS$suffix.txt" -Raw).Trim() -split '\s+')[0]
 $stream = [IO.File]::OpenRead($zip)
 $hash = [Security.Cryptography.SHA256]::Create()
 try {
@@ -59,7 +67,7 @@ Set-Location -LiteralPath $src
 | `-DownloadOnly` | 只准备依赖缓存，不安装技能或创建工作区 |
 | `-Offline` | 仅从缓存获取依赖。它不改变 Codex 客户端自身的网络行为 |
 
-安装程序先核对包内文件，再准备 Python 和已固定版本的依赖。初次联网需要访问 Python、PyPI 文件站、GitHub、Hugging Face 等发布源及其下载域名。下载中断后可重新执行原命令，已经通过哈希检查的完整文件会被复用。损坏缓存和不同版本的同名技能会保留并报告冲突。
+安装程序先核对包内文件，再准备 Python 和已固定版本的依赖。离线版从 `payload` 读取，不需要另装下载工具。轻量版首次安装需要访问 Python、PyPI 文件站、GitHub、Hugging Face 等发布源及其下载域名。下载中断后可重新执行原命令，已经通过哈希检查的完整文件会被复用。损坏缓存和不同版本的同名技能会保留并报告冲突。
 
 ## 3　检查是否真的装好了
 
@@ -83,7 +91,9 @@ Set-Location -LiteralPath $src
 
 ## 没有外网的机器怎么安装
 
-公开下载项只含源码、模板、说明和合成示例图。先在联网的 Windows x64 机器完整解压。在安装源目录执行以下命令，仅下载并校验 39 项依赖。
+**已下载完整离线版**时，只需把整个 ZIP 复制到目标机器，完整解压。确认 `setup.ps1`、`payload` 和 `third-party` 在同一层级，运行 `.\setup.ps1 -Offline`。不要从压缩软件里单独双击脚本。`payload` 包含 39 项安装输入，`third-party` 提供许可、模型说明与相关源码，安装器不会执行其中的源码。工具就绪后，Codex 仍按所用服务的网络要求运行。
+
+**只有轻量版或源码**时，也可以在联网的 Windows x64 机器上准备缓存。在安装源目录执行以下命令，仅下载并校验 39 项依赖。
 
 ~~~powershell
 .\setup.ps1 -DownloadOnly -CacheDir ".\payload"

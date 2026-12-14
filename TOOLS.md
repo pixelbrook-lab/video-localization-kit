@@ -123,6 +123,8 @@ $font = (Get-Content -LiteralPath ".\.vl\config.json" -Encoding UTF8 -Raw | Conv
 | Silero VAD 6.3 | [PyPI 发布页](https://pypi.org/project/silero-vad/6.3/)，仅提取 ONNX 模型，不安装 PyTorch |
 | 日语 HuBERT CTC v4 Q4 | [模型及词表](https://huggingface.co/air-air/japanese-hubert-base-phoneme-ctc-v4-ONNX/tree/a36617c5fbf7cfde02caa067716961c03cf4d87e)，核有依据的日语发声时点 |
 | Noto Sans CJK SC | [Noto CJK](https://github.com/notofonts/noto-cjk/tree/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans)，SIL Open Font License 1.1 |
-| ffsubsync、NumPy、ONNX Runtime、OpenCV、Pillow、pysubs2、FontTools、HarfBuzz 等 | [PyPI](https://pypi.org/)，具体包和版本见清单。包含仅供私有目录使用的 [msvc-runtime 发行包](https://pypi.org/project/msvc-runtime/14.51.36231/)。用核验后的本地文件安装，srt 与 auditok 在本地构建 |
+| ffsubsync、NumPy、ONNX Runtime、OpenCV、Pillow、pysubs2、FontTools、HarfBuzz 等 | [PyPI](https://pypi.org/)，具体包和版本见清单。包含安装到独立工具目录的 [msvc-runtime 发行包](https://pypi.org/project/msvc-runtime/14.51.36231/)。用核验后的本地文件安装，srt 与 auditok 在本地构建 |
+
+完整离线版包含 39 项安装输入。许可、上游来源及相关源码的查阅方式见[第三方组件说明](THIRD_PARTY.md)。
 
 安装与自检使用合成素材。处理实际文件时，在线 Agent 接收到的文字和画面按所选服务的数据政策处理。

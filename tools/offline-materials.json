@@ -1,0 +1,98 @@
+[
+  {
+    "path": "source/7z2604-src.tar.xz",
+    "url": "https://github.com/ip7z/7zip/releases/download/26.04/7z2604-src.tar.xz",
+    "bytes": 1560440,
+    "sha256": "9691944c0fe0d01bb49373a704fb983fd33bc98b1738695179dfbf99ac1734f6"
+  },
+  {
+    "path": "source/ffmpeg-9.0.2.tar.xz",
+    "url": "https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz",
+    "bytes": 12040788,
+    "sha256": "8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e"
+  },
+  {
+    "path": "source/ffmpeg-7.1.tar.xz",
+    "url": "https://ffmpeg.org/releases/ffmpeg-7.1.tar.xz",
+    "bytes": 11011364,
+    "sha256": "40973d44970dbc83ef302b0609f2e74982be2d85916dd2ee7472d30678a7abe6"
+  },
+  {
+    "path": "licenses/7zip-license.txt",
+    "url": "https://raw.githubusercontent.com/ip7z/7zip/26.04/DOC/License.txt",
+    "bytes": 6190,
+    "sha256": "dac8389b6bc39339537bc351772106afe7951cb242cdf03e855b67c3a683deb1"
+  },
+  {
+    "path": "licenses/7zip-copying.txt",
+    "url": "https://raw.githubusercontent.com/ip7z/7zip/26.04/DOC/copying.txt",
+    "bytes": 26530,
+    "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"
+  },
+  {
+    "path": "licenses/7zip-unRarLicense.txt",
+    "url": "https://raw.githubusercontent.com/ip7z/7zip/26.04/DOC/unRarLicense.txt",
+    "bytes": 1921,
+    "sha256": "17bd9fa4399092c777536fff045b41df76ec9d2ac4c9b8e7345d3b8b6ccc7976"
+  },
+  {
+    "path": "licenses/whisper-MIT.txt",
+    "url": "https://raw.githubusercontent.com/openai/whisper/86098128c0b4f24f0e2aa2994de830614b474227/LICENSE",
+    "bytes": 1063,
+    "sha256": "b5d65a59060e68c4ff940e1eddfa6f94b2d68fdf58ed7f4dd57721c997e35e9d"
+  },
+  {
+    "path": "licenses/whisper-cpp-MIT.txt",
+    "url": "https://raw.githubusercontent.com/ggml-org/whisper.cpp/927cfce34f31707e17f2bff35c349632fb9e2c3a/LICENSE",
+    "bytes": 1078,
+    "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+  },
+  {
+    "path": "licenses/Apache-2.0.txt",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+    "bytes": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "path": "licenses/FlatBuffers.txt",
+    "url": "https://raw.githubusercontent.com/google/flatbuffers/7e163021e59cca4f8e1e35a7c828b5c6b7915953/LICENSE",
+    "bytes": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "path": "licenses/opencv-ffmpeg.txt",
+    "url": "https://raw.githubusercontent.com/opencv/opencv/5.0.0/3rdparty/ffmpeg/license.txt",
+    "bytes": 27393,
+    "sha256": "1f9d4168b4a9a2bdd1851023735a41d0ab09ffa5fcc1a721a99ebc1d7d35a9c5"
+  },
+  {
+    "path": "licenses/opencv-ffmpeg-readme.txt",
+    "url": "https://raw.githubusercontent.com/opencv/opencv/5.0.0/3rdparty/ffmpeg/readme.txt",
+    "bytes": 2467,
+    "sha256": "26e4734e7ac1e72adac7a06a747ac9a997ee3714bc2ed8b745ff27dee35a2ad9"
+  },
+  {
+    "path": "model-cards/ja-hubert-ctc.txt",
+    "url": "https://huggingface.co/air-air/japanese-hubert-base-phoneme-ctc-v4-ONNX/raw/a36617c5fbf7cfde02caa067716961c03cf4d87e/README.md",
+    "bytes": 2144,
+    "sha256": "1c5cb53085c66ff8ac7ef78fd11fc815f831dfae4050bd7c15d2848dc216583d"
+  },
+  {
+    "path": "model-cards/whisper-cpp.txt",
+    "url": "https://huggingface.co/ggerganov/whisper.cpp/raw/5359861c739e955e79d9a303bcbc70fb988958b1/README.md",
+    "bytes": 3196,
+    "sha256": "21fd967098804f33fc84e803fb0e5ab7666d71801f4027cf28a65e7af09c1758"
+  },
+  {
+    "path": "source/faust_cchardet-3.2.0.tar.gz",
+    "url": "https://files.pythonhosted.org/packages/ce/1a/eacb35ca87e6133ee269eb60324f732e9a2933d4a4308fe2400e28eb2651/faust_cchardet-3.2.0.tar.gz",
+    "bytes": 822647,
+    "sha256": "ffae2d6fccd414adf542931602b7b28239d6d85a22f493e54df02d6bbc7d3dcd"
+  },
+  {
+    "path": "source/tqdm-4.70.1.tar.gz",
+    "url": "https://files.pythonhosted.org/packages/0d/ea/b2a5bd54b28a324dae8211928b2d730b6547500342c7e6c6dea08bd0a485/tqdm-4.70.1.tar.gz",
+    "bytes": 171846,
+    "sha256": "cefd0eca11b2a37a3aee776544d4f4ae913f02688135b5556b8788dfa474afc4"
+  }
+]
