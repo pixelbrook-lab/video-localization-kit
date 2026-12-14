@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>对白时间轴复核</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.7 system-ui,"Microsoft YaHei";background:#101620;color:#edf2fc;margin:auto;max-width:1180px;padding:clamp(12px,3vw,36px)}h1{font-size:clamp(23px,3vw,34px);margin:0}small,p{font-size:14px;color:#acbcd0;margin:.5em 0}nav,header,.leg{display:flex;gap:9px;flex-wrap:wrap;align-items:center}nav{margin:18px 0}button,input,select{min-width:0;background:#202e40;color:inherit;border:1px solid #40516b;border-radius:8px;font:inherit;padding:7px 12px}button,select{cursor:pointer}button:hover{border-color:#6bd5c3}button:disabled{opacity:.42}select{flex:1 1 200px}input{width:min(215px,100%)}header{justify-content:space-between}article{border:1px solid #2e4055;background:#172130;padding:clamp(12px,2vw,24px);border-radius:14px}h2{font-size:clamp(19px,2vw,26px);margin:.45em 0;white-space:pre-line;overflow-wrap:anywhere}.leg span{font-size:13px}canvas{width:100%;height:246px;display:block;border-radius:7px;background:#0b131e;cursor:crosshair;margin:14px 0}b,#pos{color:#8fe0d3}output,code{font:14px/1.7 Consolas,monospace}#reason{padding:10px 14px;border-left:3px solid #79d7c3;background:#1a3039;color:#ddf9f5;margin:16px 0}#pos{margin-bottom:8px}#clock{float:right}#times{white-space:pre-wrap;display:block}.leg{gap:16px}@media(max-width:520px){input{width:100%}nav button{flex:1}select{flex-basis:100%;width:100%}code{font-size:12px}#clock{float:none;display:block}h2{font-size:20px}}
+</style></head><body>
+<header><h1>对白时间轴复核</h1><b id="count"></b></header>
+<p>沿用原片时间。可按字幕文字或编号查找，用左右键换句。图中没有音频，需听声音时打开成片或原声回看页。</p>
+<nav><input id="filter" aria-label="搜索" placeholder="搜索台词或 #编号"><select aria-label="选择台词" id="list"></select><button id="prev">← 上一句</button><button id="next">下一句 →</button></nav>
+<article><div id="pos"></div><p id="before"></p><h2 id="title"></h2><p id="after"></p>
+<canvas id="graph" aria-label="原声能量、语音活动、音素峰、切镜及两版字幕区间"></canvas>
+<div class="leg"><span style="color:#a4bfdc">声音能量</span><span style="color:#7dd9b7">人声区间</span><span style="color:#f2c373">音素峰</span><span style="color:#ed98ab">切镜</span><span style="color:#bda7f9">原轴</span><span style="color:#84e6e4">复核轴</span></div>
+<output id="clock"></output><code id="times"></code><div id="reason"></div></article>
+<p>人声区间和音素峰属于自动检测线索。环境音、拖音、刻意停顿与两人抢话会影响结果。旧轴和新轴共用同一时间刻度。</p>
+<script type="application/json" id="records">__CUES__</script>
+<script>
+const $=s=>document.getElementById(s), all=JSON.parse($('records').textContent),f=$('filter'),v=$('list'),g=$('graph');let active=all,index=0;
+const fmt=m=>[Math.floor(m/60000),Math.floor(m/1000)%60].map(i=>String(i).padStart(2,'0')).join(':')+'.'+String(m%1000).padStart(3,'0');
+function draw(mouse){
+const r=active[index];if(!r)return;const d=window.devicePixelRatio||1,w=g.clientWidth,h=g.clientHeight;g.width=w*d;g.height=h*d;let c=g.getContext('2d');c.scale(d,d);
+let x=t=>(t-r.lo)*w/(r.hi-r.lo);c.font='12px Consolas, monospace';
+let step=[100,200,500,1000,2000,5000,10000,30000,60000,300000,3600000].find(m=>x(r.lo+m)>=85)||3600000;
+for(let t=Math.ceil(r.lo/step)*step;t<=r.hi;t+=step){c.fillStyle='#1e2c40';c.fillRect(x(t),22,1,h-22);c.fillStyle='#a9b9d1';if(x(t)<w-78)c.fillText(fmt(t),x(t)+2,16)}
+c.fillStyle='#223f42';for(let [a,b] of r.voices)c.fillRect(x(a),27,x(b)-x(a),102);
+r.wave.forEach((db,i)=>{let y=Math.max(1,(db+60)*.72);c.fillStyle='#a4bfdc';c.fillRect(x(r.lo+i*10),79-y,Math.max(1,10*w/(r.hi-r.lo)),2*y)});
+c.fillStyle='#71dfba';for(let [a,b] of r.voices)c.fillRect(x(a),126,x(b)-x(a),4);
+c.fillStyle='#f2c373';for(let [a,s,p] of r.phones)c.fillRect(x(a),134,2,p*13);
+[r.old,r.now].forEach(([a,b],i)=>{let y=155+40*i;c.fillStyle=i?'#84e6e4':'#bda7f9';c.fillRect(x(a),y,x(b)-x(a),30);c.fillStyle='#111827';if(x(b)-x(a)>35)c.fillText(i?'复核':'原轴',x(a)+5,y+19)});
+c.fillStyle='#ed98ab';for(let t of r.cuts)c.fillRect(x(t),28,1.4,h-40);
+if(Number.isFinite(mouse)){c.fillStyle='white';c.fillRect(mouse,0,1,h);$('clock').textContent=fmt(Math.round(r.lo+mouse*(r.hi-r.lo)/w))}
+}
+function show(n){index=n;let r=active[n];v.selectedIndex=n;$('prev').disabled=n<=0;$('next').disabled=n>=active.length-1;$('count').textContent=active.length+' 条';document.querySelector('article').hidden=!r;if(!r)return;
+$('pos').textContent='#'+r.id+'　·　'+(n+1)+' / '+active.length;$('title').textContent=r.text;$('before').textContent=r.prior;$('after').textContent=r.next;$('clock').textContent='';
+$('times').textContent=['原轴　','复核　'].map((s,i)=>s+(i?r.now:r.old).map(fmt).join(' → ')).join('\n');$('reason').textContent=r.reason||'尚未改动。请结合原声和前后镜头判断。';draw()}
+function filter(){const s=f.value.trim();active=all.filter(r=>!s||r.text.includes(s)||('#'+r.id===s)||String(r.id)===s);v.replaceChildren(...active.map(r=>new Option('#'+r.id+' · '+r.text.slice(0,38))));show(0)}
+f.oninput=filter;v.onchange=()=>show(v.selectedIndex);$('prev').onclick=()=>show(index-1);$('next').onclick=()=>show(index+1);
+document.addEventListener('keydown',e=>{if(e.target.matches('input,select'))return;if(e.key==='ArrowLeft')$('prev').click();if(e.key==='ArrowRight')$('next').click()});g.onpointermove=e=>draw(e.clientX-g.getBoundingClientRect().left);window.onresize=()=>draw();filter();
+</script></body></html>

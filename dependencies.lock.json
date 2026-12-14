@@ -1,0 +1,402 @@
+{
+  "schema": 1,
+  "platform": "win_amd64-cp312",
+  "assets": [
+    {
+      "key": "7zr.exe",
+      "name": "7zr.exe",
+      "sha256": "256feca8e274e5da655e2a284fabafd9f554365eb164862089dacd4e8276d282",
+      "size": 602624,
+      "urls": [
+        "https://github.com/ip7z/7zip/releases/download/26.04/7zr.exe",
+        "https://www.7-zip.org/a/7zr.exe"
+      ]
+    },
+    {
+      "key": "python.zip",
+      "name": "python.zip",
+      "sha256": "4acbed6dd1c744b0376e3b1cf57ce906f9dc9e95e68824584c8099a63025a3c3",
+      "size": 11133606,
+      "urls": [
+        "https://www.python.org/ftp/python/3.12.10/python-3.12.10-embed-amd64.zip"
+      ]
+    },
+    {
+      "key": "ffmpeg.7z",
+      "name": "ffmpeg.7z",
+      "sha256": "f0e46253c70dfe902bac915dfb4224f0cf1b7c6eeab9da2ccc9a5581f9a71b13",
+      "size": 168971636,
+      "urls": [
+        "https://github.com/GyanD/codexffmpeg/releases/download/9.0.2/ffmpeg-9.0.2-full_build.7z",
+        "https://www.gyan.dev/ffmpeg/builds/packages/ffmpeg-9.0.2-full_build.7z"
+      ]
+    },
+    {
+      "key": "phoneme.onnx",
+      "name": "phoneme.onnx",
+      "sha256": "0151f5bd899a86aab0d34c06dba74689e60a95e6dce0a6642b6c005b74aef630",
+      "size": 63010793,
+      "urls": [
+        "https://huggingface.co/air-air/japanese-hubert-base-phoneme-ctc-v4-ONNX/resolve/a36617c5fbf7cfde02caa067716961c03cf4d87e/onnx/model_q4.onnx"
+      ]
+    },
+    {
+      "key": "vocab.json",
+      "name": "vocab.json",
+      "sha256": "9c5c09049b351bf19479c84c646c69dd3f6fa12c2030b4318215ba4458211b05",
+      "size": 550,
+      "urls": [
+        "https://huggingface.co/air-air/japanese-hubert-base-phoneme-ctc-v4-ONNX/resolve/a36617c5fbf7cfde02caa067716961c03cf4d87e/vocab.json"
+      ]
+    },
+    {
+      "key": "whisper.bin",
+      "name": "whisper.bin",
+      "sha256": "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb",
+      "size": 190085487,
+      "urls": [
+        "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-small-q5_1.bin"
+      ]
+    },
+    {
+      "key": "auditok",
+      "version": "0.1.5",
+      "name": "auditok-0.1.5.tar.gz",
+      "sha256": "1cdb30f552cfed7120b3c1365faa7bca00cce3b0305b13188e9b62a649c58a0e",
+      "size": 1928708,
+      "urls": [
+        "https://files.pythonhosted.org/packages/7a/10/36727094aeb828ad4d9bc70e9c5bb422b1abf64d2b5fe8ad305ce337522b/auditok-0.1.5.tar.gz"
+      ]
+    },
+    {
+      "key": "chardet",
+      "version": "7.7.0",
+      "name": "chardet-7.7.0-cp312-cp312-win_amd64.whl",
+      "sha256": "e3fa9ea40e766b26b10360edbb4742cfef9e52728b644b39aae7fa39e89df767",
+      "size": 1308542,
+      "urls": [
+        "https://files.pythonhosted.org/packages/06/cb/f236829ccedb665fa0b187339d12ee8ac6c3bf5fae37a4433aa08e1e69ce/chardet-7.7.0-cp312-cp312-win_amd64.whl"
+      ]
+    },
+    {
+      "key": "charset-normalizer",
+      "version": "3.5.3",
+      "name": "charset_normalizer-3.5.3-cp312-cp312-win_amd64.whl",
+      "sha256": "40b2ba91f0851aa864994b3c7022e4d96d09026717e6a72e44410d6fb3a74a13",
+      "size": 214472,
+      "urls": [
+        "https://files.pythonhosted.org/packages/82/78/7913aa5816c1606298274f47caf208efdd4245a0da1e309a13e518cc007b/charset_normalizer-3.5.3-cp312-cp312-win_amd64.whl"
+      ]
+    },
+    {
+      "key": "colorama",
+      "version": "0.4.6",
+      "name": "colorama-0.4.6-py2.py3-none-any.whl",
+      "sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6",
+      "size": 25335,
+      "urls": [
+        "https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl"
+      ]
+    },
+    {
+      "key": "faust-cchardet",
+      "version": "3.2.0",
+      "name": "faust_cchardet-3.2.0-cp312-cp312-win_amd64.whl",
+      "sha256": "2484ea6d65ef19c75f5e28f2a33c3b062992720223ecb1d5adbe1995c25fee9d",
+      "size": 307357,
+      "urls": [
+        "https://files.pythonhosted.org/packages/bc/e6/756363834fdefc23fc2f5ced49ac97b21ec20c7fb48c18949d434e249b44/faust_cchardet-3.2.0-cp312-cp312-win_amd64.whl"
+      ]
+    },
+    {
+      "key": "ffmpeg-python",
+      "version": "0.2.0",
+      "name": "ffmpeg_python-0.2.0-py3-none-any.whl",
+      "sha256": "ac441a0404e053f8b6a1113a77c0f452f1cfc62f6344a769475ffdc0f56c23c5",
+      "size": 25024,
+      "urls": [
+        "https://files.pythonhosted.org/packages/d7/0c/56be52741f75bad4dc6555991fabd2e07b432d333da82c11ad701123888a/ffmpeg_python-0.2.0-py3-none-any.whl"
+      ]
+    },
+    {
+      "key": "ffsubsync",
+      "version": "0.5.1",
+      "name": "ffsubsync-0.5.1-py2.py3-none-any.whl",
+      "sha256": "a312ea5d3c7e3e15a13565b2327022e2568ed6f12104b3ecf940ec4566d9ab4e",
+      "size": 65508,
+      "urls": [
+        "https://files.pythonhosted.org/packages/3c/23/994f50c4a89f4df2b4aacb6ff72d31dc7ea09d614ef88e13baec2a3d1ae7/ffsubsync-0.5.1-py2.py3-none-any.whl"
+      ]
+    },
+    {
+      "key": "future",
+      "version": "1.0.0",
+      "name": "future-1.0.0-py3-none-any.whl",
+      "sha256": "929292d34f5872e70396626ef385ec22355a1fae8ad29e1a734c3e43f9fbc216",
+      "size": 491326,
+      "urls": [
+        "https://files.pythonhosted.org/packages/da/71/ae30dadffc90b9006d77af76b393cb9dfbfc9629f339fc1574a1c52e6806/future-1.0.0-py3-none-any.whl"
+      ]
+    },
+    {
+      "key": "markdown-it-py",
+      "version": "4.3.0",
+      "name": "markdown_it_py-4.3.0-py3-none-any.whl",
+      "sha256": "7aa1511a46c39138de78d9eba92ce47e63124d8003fc98b3a351909e04239efa",
+      "size": 96951,
+      "urls": [
+        "https://files.pythonhosted.org/packages/c9/31/5f0ac2f1a1c67423c995c731a11cd4ad05d081a2be969d74f868bdb9cc70/markdown_it_py-4.3.0-py3-none-any.whl"
+      ]
+    },
+    {
+      "key": "mdurl",
+      "version": "0.1.2",
+      "name": "mdurl-0.1.2-py3-none-any.whl",
+      "sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8",
+      "size": 9979,
+      "urls": [
+        "https://files.pythonhosted.org/packages/b3/38/89ba8ad64ae25be8de66a6d463314cf1eb366222074cfda9ee839c56a4b4/mdurl-0.1.2-py3-none-any.whl"
+      ]
+    },
+    {
+      "key": "numpy",
+      "version": "2.5.5",
+      "name": "numpy-2.5.5-cp312-cp312-win_amd64.whl",
+      "sha256": "919eb420662b0b4ba34889df503f3d5329775b0c1d5f7e5f5af4fba8315b1e30",
+      "size": 12580189,
+      "urls": [
+        "https://files.pythonhosted.org/packages/d1/71/b1ce51834c21020d189332979d38ba7350eb6cd7ca8c8ec424a663b0ca6f/numpy-2.5.5-cp312-cp312-win_amd64.whl"
+      ]
+    },
+    {
+      "key": "pygments",
+      "version": "2.21.0",
+      "name": "pygments-2.21.0-py3-none-any.whl",
+      "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+      "size": 1250147,
+      "urls": [
+        "https://files.pythonhosted.org/packages/71/46/17f022dd3e953bf20a04a028a21ec746d942f8d2af30fa0f124fa0e6a684/pygments-2.21.0-py3-none-any.whl"
+      ]
+    },
+    {
+      "key": "pysubs2",
+      "version": "1.9.1",
+      "name": "pysubs2-1.9.1-py3-none-any.whl",
+      "sha256": "4210ebedc54e8272e741fc5888a1721f74056bbd91b7aac7cc90b6559cd055b4",
+      "size": 48092,
+      "urls": [
+        "https://files.pythonhosted.org/packages/fa/8b/a56185534f68857ab90c0f2f7642940e6a249c9e782a258a59c31c743c70/pysubs2-1.9.1-py3-none-any.whl"
+      ]
+    },
+    {
+      "key": "rich",
+      "version": "15.0.0",
+      "name": "rich-15.0.0-py3-none-any.whl",
+      "sha256": "33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb",
+      "size": 310654,
+      "urls": [
+        "https://files.pythonhosted.org/packages/82/3b/64d4899d73f91ba49a8c18a8ff3f0ea8f1c1d75481760df8c68ef5235bf5/rich-15.0.0-py3-none-any.whl"
+      ]
+    },
+    {
+      "key": "srt",
+      "version": "3.5.3",
+      "name": "srt-3.5.3.tar.gz",
+      "sha256": "4884315043a4f0740fd1f878ed6caa376ac06d70e135f306a6dc44632eed0cc0",
+      "size": 28296,
+      "urls": [
+        "https://files.pythonhosted.org/packages/66/b7/4a1bc231e0681ebf339337b0cd05b91dc6a0d701fa852bb812e244b7a030/srt-3.5.3.tar.gz"
+      ]
+    },
+    {
+      "key": "tqdm",
+      "version": "4.70.1",
+      "name": "tqdm-4.70.1-py3-none-any.whl",
+      "sha256": "c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73",
+      "size": 80199,
+      "urls": [
+        "https://files.pythonhosted.org/packages/a7/03/921a3d3c75785aca9ebfbfcabfbc3a1be12e2ab5265deb026d55a5a3f83e/tqdm-4.70.1-py3-none-any.whl"
+      ]
+    },
+    {
+      "key": "typing-extensions",
+      "version": "4.16.0",
+      "name": "typing_extensions-4.16.0-py3-none-any.whl",
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "size": 45571,
+      "urls": [
+        "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl"
+      ]
+    },
+    {
+      "key": "webrtcvad-wheels",
+      "version": "2.0.14.post1",
+      "name": "webrtcvad_wheels-2.0.14.post1-cp312-cp312-win_amd64.whl",
+      "sha256": "a085ee7fa3f96ac7985ef0c1e3194e4c9c544cc9a0579b6dbd12c84d610271cc",
+      "size": 20671,
+      "urls": [
+        "https://files.pythonhosted.org/packages/f9/1f/9f2bea3823af563197af5da572773510061f2e22c424257563c7e657882b/webrtcvad_wheels-2.0.14.post1-cp312-cp312-win_amd64.whl"
+      ]
+    },
+    {
+      "key": "onnxruntime",
+      "version": "1.32.0",
+      "name": "onnxruntime-1.32.0-cp312-cp312-win_amd64.whl",
+      "sha256": "efe7456952c243a05a53d5b8732953625144642c2f3989094277f6217f0c0c40",
+      "size": 16698767,
+      "urls": [
+        "https://files.pythonhosted.org/packages/a9/3e/27039badc39a1b01628b6b40b1ff1bf4a886e6dfb2f311c483606b7c86f7/onnxruntime-1.32.0-cp312-cp312-win_amd64.whl"
+      ]
+    },
+    {
+      "key": "pillow",
+      "version": "13.0.0",
+      "name": "pillow-13.0.0-cp312-cp312-win_amd64.whl",
+      "sha256": "ff3fe9eb621fbb9db4c4be33ab946f6bac5f98ab50ca8d3260503653656c961b",
+      "size": 7272166,
+      "urls": [
+        "https://files.pythonhosted.org/packages/ff/cd/73a79ecdc822076002eb24b5e1e4a530b0bb5310fcb6d239abbec877110b/pillow-13.0.0-cp312-cp312-win_amd64.whl"
+      ]
+    },
+    {
+      "key": "fonttools",
+      "version": "4.68.0",
+      "name": "fonttools-4.68.0-cp312-cp312-win_amd64.whl",
+      "sha256": "fedc183bdbc3fdbfbdca26e0e04566d089cbb404712509a4e824608e9304cc77",
+      "size": 2533508,
+      "urls": [
+        "https://files.pythonhosted.org/packages/1c/3e/ef786310a3774ae7aacaa288ca6d1e1dfd03c24214137478e4b630b76af0/fonttools-4.68.0-cp312-cp312-win_amd64.whl"
+      ]
+    },
+    {
+      "key": "opencv-python-headless",
+      "version": "5.0.0.93",
+      "name": "opencv_python_headless-5.0.0.93-cp37-abi3-win_amd64.whl",
+      "sha256": "829717b6a95554f273e49e357cee3b3a2a26b6f4842fbc1bed2b45bdd8f87e0e",
+      "size": 43825962,
+      "urls": [
+        "https://files.pythonhosted.org/packages/b8/88/763b967f7efd7226b82c9fae16d560cba049b1f0c036647e65c610fd636e/opencv_python_headless-5.0.0.93-cp37-abi3-win_amd64.whl"
+      ]
+    },
+    {
+      "key": "uharfbuzz",
+      "version": "0.57.0",
+      "name": "uharfbuzz-0.57.0-cp311-abi3-win_amd64.whl",
+      "sha256": "0448bc4ab92a9c65a8526fa743452c2313314d1d9675d308cf989da99ace8e04",
+      "size": 1591678,
+      "urls": [
+        "https://files.pythonhosted.org/packages/87/de/eeaf98011b5fd34173cc9c2e8f332671a320fb1447a1ddcf18a238dc37ae/uharfbuzz-0.57.0-cp311-abi3-win_amd64.whl"
+      ]
+    },
+    {
+      "key": "silero-vad",
+      "version": "6.3",
+      "name": "silero_vad-6.3-py3-none-any.whl",
+      "sha256": "4ac390372ab796e13051684f3f61bb87e2ee49ed947626285f4d55a19e6a3b90",
+      "size": 7169709,
+      "urls": [
+        "https://files.pythonhosted.org/packages/45/e4/5b8e7edbd7dd64c56a5f2b6794cef3479a9cf6953cd369386a94e5a45f21/silero_vad-6.3-py3-none-any.whl"
+      ]
+    },
+    {
+      "key": "pip",
+      "version": "26.0.1",
+      "name": "pip-26.0.1-py3-none-any.whl",
+      "sha256": "bdb1b08f4274833d62c1aa29e20907365a2ceb950410df15fc9521bad440122b",
+      "size": 1787723,
+      "urls": [
+        "https://files.pythonhosted.org/packages/de/f0/c81e05b613866b76d2d1066490adf1a3dbc4ee9d9c839961c3fc8a6997af/pip-26.0.1-py3-none-any.whl"
+      ]
+    },
+    {
+      "key": "setuptools",
+      "version": "80.9.0",
+      "name": "setuptools-80.9.0-py3-none-any.whl",
+      "sha256": "062d34222ad13e0cc312a4c02d73f059e86a4acbfbdea8f8f76b28c99f306922",
+      "size": 1201486,
+      "urls": [
+        "https://files.pythonhosted.org/packages/a3/dc/17031897dae0efacfea57dfd3a82fdd2a2aeb58e0ff71b77b87e44edc772/setuptools-80.9.0-py3-none-any.whl"
+      ]
+    },
+    {
+      "key": "wheel",
+      "version": "0.45.1",
+      "name": "wheel-0.45.1-py3-none-any.whl",
+      "sha256": "708e7481cc80179af0e556bbf0cc00b8444c7321e2700b8d8580231d13017248",
+      "size": 72494,
+      "urls": [
+        "https://files.pythonhosted.org/packages/0b/2c/87f3254fd8ffd29e4c02732eee68a83a1d3c346ae39bc6822dcbcb697f2b/wheel-0.45.1-py3-none-any.whl"
+      ]
+    },
+    {
+      "key": "packaging",
+      "version": "26.0",
+      "name": "packaging-26.0-py3-none-any.whl",
+      "sha256": "b36f1fef9334a5588b4166f8bcd26a14e521f2b55e6b9de3aaa80d3ff7a37529",
+      "size": 74366,
+      "urls": [
+        "https://files.pythonhosted.org/packages/b7/b9/c538f279a4e237a006a2c98387d081e9eb060d203d8ed34467cc0f0b9b53/packaging-26.0-py3-none-any.whl"
+      ]
+    },
+    {
+      "key": "flatbuffers",
+      "version": "25.12.19",
+      "name": "flatbuffers-25.12.19-py2.py3-none-any.whl",
+      "sha256": "7634f50c427838bb021c2d66a3d1168e9d199b0607e6329399f04846d42e20b4",
+      "size": 26661,
+      "urls": [
+        "https://files.pythonhosted.org/packages/e8/2d/d2a548598be01649e2d46231d151a6c56d10b964d94043a335ae56ea2d92/flatbuffers-25.12.19-py2.py3-none-any.whl"
+      ]
+    },
+    {
+      "key": "protobuf",
+      "version": "6.33.5",
+      "name": "protobuf-6.33.5-cp310-abi3-win_amd64.whl",
+      "sha256": "3093804752167bcab3998bec9f1048baae6e29505adaf1afd14a37bddede533c",
+      "size": 437118,
+      "urls": [
+        "https://files.pythonhosted.org/packages/55/75/bb9bc917d10e9ee13dee8607eb9ab963b7cf8be607c46e7862c748aa2af7/protobuf-6.33.5-cp310-abi3-win_amd64.whl"
+      ]
+    },
+    {
+      "key": "msvc-runtime",
+      "version": "14.51.36231",
+      "name": "msvc_runtime-14.51.36231-cp312-cp312-win_amd64.whl",
+      "sha256": "89f70d1a37bb64164cdb09d02dd82d6b1400e1310be2995b4ed5a9f23efe2222",
+      "size": 2052033,
+      "urls": [
+        "https://files.pythonhosted.org/packages/98/33/be9ef68901200813fc174a06758b4ae48ca4eb58fa783280dd879d5fd048/msvc_runtime-14.51.36231-cp312-cp312-win_amd64.whl"
+      ]
+    },
+    {
+      "name": "NotoSansCJKsc-Regular.otf",
+      "key": "NotoSansCJKsc-Regular.otf",
+      "size": 16437364,
+      "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+      "urls": [
+        "https://raw.githubusercontent.com/notofonts/noto-cjk/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf"
+      ]
+    },
+    {
+      "name": "Noto-LICENSE.txt",
+      "key": "Noto-LICENSE.txt",
+      "size": 4301,
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "urls": [
+        "https://raw.githubusercontent.com/notofonts/noto-cjk/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/LICENSE"
+      ]
+    }
+  ],
+  "components": {
+    "bin/ffmpeg.exe": "589e50b766d251afdf181dd664d40bd94407e200b019989fd7468c7d118a28d0",
+    "bin/ffprobe.exe": "02264dfa4f56baaa31e443ece8aa16d397f6b008200e7fd184d22b9009e75fd3",
+    "models/silero-vad-6.3.onnx": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31",
+    "models/ggml-small-q5_1.bin": "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb",
+    "models/ja-phoneme-v4-q4/model_q4.onnx": "0151f5bd899a86aab0d34c06dba74689e60a95e6dce0a6642b6c005b74aef630",
+    "models/ja-phoneme-v4-q4/vocab.json": "9c5c09049b351bf19479c84c646c69dd3f6fa12c2030b4318215ba4458211b05",
+    "fonts/NotoSansCJKsc-Regular.otf": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+    "fonts/Noto-LICENSE.txt": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+    "timing-tools/msvcp140.dll": "7c26614e1d733892c2deac7e245ce115504b1d80592dd0a01b08e3e5a55f89ca",
+    "timing-tools/msvcp140_1.dll": "206c931bf90fdad8816de3b5e2ef80b2bcaa9406c89ecc05fe6fddffe251e982"
+  }
+}

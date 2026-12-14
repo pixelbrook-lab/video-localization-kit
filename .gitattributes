@@ -1,0 +1,4 @@
+# Installation manifests verify bytes. Keep LF on Windows checkouts too.
+* text=auto eol=lf
+*.png binary
+*.zip binary

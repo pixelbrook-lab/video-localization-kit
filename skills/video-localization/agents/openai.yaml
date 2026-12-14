@@ -1,0 +1,4 @@
+interface:
+  display_name: "影视字幕汉化"
+  short_description: "影视汉化与续做，先核原声和时间轴，沿原题上下试排，稳定主次对白并目测成片"
+  default_prompt: "用 $video-localization 处理这部作品的中文字幕，先检查已有工程和进度，再按场景翻译、校对和试映。"

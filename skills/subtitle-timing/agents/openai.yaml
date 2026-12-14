@@ -1,0 +1,4 @@
+interface:
+  display_name: "专业字幕打轴"
+  short_description: "按实际原声建立和校准字幕时间轴，检查偏移、漂移、切镜、停顿和同屏对白"
+  default_prompt: "用 $subtitle-timing 先核实原声和字幕的同步状态，再按证据精修各句起落并复查。"

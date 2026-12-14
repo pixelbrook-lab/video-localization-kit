@@ -1,0 +1,249 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "6f1b4ddbdb5a346ca12b218f604be986aa830e5e6dfb57b03b39771ec3dc0f76"
+    },
+    {
+      "path": "START_HERE.md",
+      "sha256": "07dc26b42dda99b29c0a5890c4157d20fbcbf65dbc34fcfd7d112b5121c00e67"
+    },
+    {
+      "path": "PRIVACY.md",
+      "sha256": "d7a4c2a1caad55aa5349d7195d9facf8ad7455753a2cda9c6a45d2fc704dfa89"
+    },
+    {
+      "path": "TOOLS.md",
+      "sha256": "feaa07d5662e812d0aca3a08d18889064c155f4fa784f0a2f840225b3c4ce3d1"
+    },
+    {
+      "path": "docs/how-it-works.md",
+      "sha256": "567c29d342198fb06d150931581cfc09113b7099801a16e2d0c6c090b65326b6"
+    },
+    {
+      "path": "docs/demo.png",
+      "sha256": "809f6154a1a775961064cb8bb740b082e4af34518a0dea29587b75e4a5bd1c68"
+    },
+    {
+      "path": "setup.ps1",
+      "sha256": "8149404201c315a087bdd5870301e7dbe43f5e9998c977a93b97a2ee3fd8c884"
+    },
+    {
+      "path": "dependencies.lock.json",
+      "sha256": "b075427364733c80d5c1e1ea8f55667bcbc3388639db226b15f2b272da251b27"
+    },
+    {
+      "path": "deploy.py",
+      "sha256": "99a9556ff0b082767e90d16b5f8470b1a4498fb1809b977d03e23be4a41d032f"
+    },
+    {
+      "path": "runtime.py",
+      "sha256": "c93790632223254c125859c7eb5f3bc60b5f87d3cc489c73710bc3e9a44f196e"
+    },
+    {
+      "path": "start.py",
+      "sha256": "6be1079917ecc2abf12338a15dce98def28e969afec131447524004fdc1e2c8c"
+    },
+    {
+      "path": "smoke.py",
+      "sha256": "d9b11d5f63f0ec4cb6cbc23c750a4db26617c5c9a13ff5bb55f921d9e6f0dcea"
+    },
+    {
+      "path": "demo.py",
+      "sha256": "4ed171c68fa192ed0aa2e938f4dc2753a9513a520b97ed90767073de949793f7"
+    },
+    {
+      "path": "workspace.md",
+      "sha256": "0998c4ebb6f11627b30001584ab2a6ab776ac12df832c01e936a80556c8c6aae"
+    },
+    {
+      "path": "skills/subtitle-timing/SKILL.md",
+      "sha256": "7238fa9792406f4be184a9a850330f04eff18963b9c0dbd6e15cd6427f9e6549"
+    },
+    {
+      "path": "skills/subtitle-timing/agents/openai.yaml",
+      "sha256": "98124c24a871524d0ca60a5826149bf45f7cf31626de0e491d5765d6ac36318d"
+    },
+    {
+      "path": "skills/subtitle-timing/scripts/timing.py",
+      "sha256": "8719ce7e099b8122ccedd1a229131b58ba02996d31631deb789c5daba70b1d32"
+    },
+    {
+      "path": "skills/video-localization/SKILL.md",
+      "sha256": "cbc19d6d91737b5d889a55047813116c3f36c89cdfdebead92739cb98c213e4e"
+    },
+    {
+      "path": "skills/video-localization/agents/openai.yaml",
+      "sha256": "6645b954793189dd0de4b211e4ab0b4eebc85fc79e94e281bc62222f4e879897"
+    },
+    {
+      "path": "skills/video-localization/assets/00-工程规范.md",
+      "sha256": "99ccc7f76aa37cf215eed2e497c662839610c22c548d0dd4b42a763236842d64"
+    },
+    {
+      "path": "skills/video-localization/assets/01-人物与术语.md",
+      "sha256": "23bde45fc2f2088b621d8a029901933df7aab7b2cd57844372d3206e734a0452"
+    },
+    {
+      "path": "skills/video-localization/assets/02-视觉与歌曲.md",
+      "sha256": "e048b81d583b60de299d9ac719d7adc4ba9fd6164590fe6f68e56ccfbf678fc2"
+    },
+    {
+      "path": "skills/video-localization/assets/03-典故与译注.md",
+      "sha256": "fae7f84ba3e3c763fb0f08d91476a2649b1741b6a7d3f1e790ce487263008f7c"
+    },
+    {
+      "path": "skills/video-localization/assets/04-问题与修复.md",
+      "sha256": "da92d6089a6f1d60f7c485f8df522274d097cc2a6dc5d1f6658b3004291d8cf5"
+    },
+    {
+      "path": "skills/video-localization/assets/reel.html",
+      "sha256": "2cc50e5e0366bed227b42f44ead399a15d935493e3f7902ef40a74086791049c"
+    },
+    {
+      "path": "skills/video-localization/assets/starter.ass",
+      "sha256": "a7b7c7982c536ef637e4b9303ee8475291a4d4856fe3f5e9d5f79c96503084bb"
+    },
+    {
+      "path": "skills/video-localization/assets/timing.html",
+      "sha256": "a189d60ea470a6d42e618f570bda30a20a79f070ffecf01b27f4680880d0627c"
+    },
+    {
+      "path": "skills/video-localization/assets/工作单.md",
+      "sha256": "11cc4775d9450d51b39768cf8b462ee6c6c0e769d5b2c62609064d45c218e3ee"
+    },
+    {
+      "path": "skills/video-localization/references/ass.md",
+      "sha256": "d787f36426a881650584a8baa5f975039b6964d2161d0e440e1bff88fc7b6233"
+    },
+    {
+      "path": "skills/video-localization/references/audience.md",
+      "sha256": "903bccb2ed8ceba5631807963d3c72e122ed380ddc52116d353ea6a3469360ff"
+    },
+    {
+      "path": "skills/video-localization/references/language.md",
+      "sha256": "79598d2ea1f6b71ef5398412f5aa7d71d99e684d5d9b2e22efd6de3272725159"
+    },
+    {
+      "path": "skills/video-localization/references/listen.md",
+      "sha256": "ccd0ebbfbd154573eb7c3ea69835790fe2bc28a60c9eef3c97ffbe5f97790f5b"
+    },
+    {
+      "path": "skills/video-localization/references/review.md",
+      "sha256": "a59c9a066da0bae96390820fbf8a174e8c6f45bc692f671322865347729b46c7"
+    },
+    {
+      "path": "skills/video-localization/references/timing.md",
+      "sha256": "46276230191d90058214e354c391754999d28917da15fdae9ac9af02752b1d20"
+    },
+    {
+      "path": "skills/video-localization/references/title.md",
+      "sha256": "df3eac99575c7d149b3f5e5fe41d92dc25b9403405da24753e2dec1303c36418"
+    },
+    {
+      "path": "skills/video-localization/references/workflow.md",
+      "sha256": "ca2089cef2db40e7f9b55adb23657858674daee6ddf971c985fc76f75be098fa"
+    },
+    {
+      "path": "skills/video-localization/scripts/asr.py",
+      "sha256": "1d80f02d8678d60ac252fb327f5ebb34792fc35650a6b08b97b5b7844e295d63"
+    },
+    {
+      "path": "skills/video-localization/scripts/audience.py",
+      "sha256": "2771b090ca24158d2e2b5e0697acafe57182ce9e8f8477077abaf4fc38152922"
+    },
+    {
+      "path": "skills/video-localization/scripts/budget.py",
+      "sha256": "1f6c0d379f4c5c3b5a9b71e538bcb042642ce6f2daf49f63e3ed1738e6e5d530"
+    },
+    {
+      "path": "skills/video-localization/scripts/common.py",
+      "sha256": "d4d18e1611899623605f5c810050013fb333bdd8eb88e26a8399d33db42a6029"
+    },
+    {
+      "path": "skills/video-localization/scripts/coverage_gaps.py",
+      "sha256": "2a3af84460a1364018527152422084b5ba9ef07d955c1603e09b31f999a66438"
+    },
+    {
+      "path": "skills/video-localization/scripts/cues.py",
+      "sha256": "1c9df6ed296dcd100efcd23398f841fac0a4784700ec2e30b5692e472e6b8203"
+    },
+    {
+      "path": "skills/video-localization/scripts/layout.py",
+      "sha256": "2cf01bdd5560c4456e68440c670fedab426c5867b9de5f10d742e69c2dbe9ead"
+    },
+    {
+      "path": "skills/video-localization/scripts/media.py",
+      "sha256": "dfccafafd14aa5d5196ce03af5b28230f976f56768a8351a0663c0d797a4049a"
+    },
+    {
+      "path": "skills/video-localization/scripts/notes.py",
+      "sha256": "df263341468bf088778246746c07e107fd3350dd96dcf9452c402a7c05162082"
+    },
+    {
+      "path": "skills/video-localization/scripts/preflight.py",
+      "sha256": "c8080206abd9df69a6cd4e2e6db4138db7719f42ad4723488ad9f5e6b168cbc6"
+    },
+    {
+      "path": "skills/video-localization/scripts/project.py",
+      "sha256": "68099d82bcbf5ba66b3df61a4d4ff30e668ff74d4e0e71fa8850406786d09772"
+    },
+    {
+      "path": "skills/video-localization/scripts/qa.py",
+      "sha256": "65a828453697081eac32aef64fe8a4415eec58bcd5e2cfb0a0411a54150a79ae"
+    },
+    {
+      "path": "skills/video-localization/scripts/recall.py",
+      "sha256": "ec66f0c13a46e3d6a42222eae5456588a0add19a91553c27341f87721319fc71"
+    },
+    {
+      "path": "skills/video-localization/scripts/recurring.py",
+      "sha256": "1dcb5b598770b794848f79fe1577940f59160d62c1049485f72e29433a1288a6"
+    },
+    {
+      "path": "skills/video-localization/scripts/reel.py",
+      "sha256": "2e0481634fb187632fa2f51bb756a8752e88b60338963564a6111850c525da98"
+    },
+    {
+      "path": "skills/video-localization/scripts/render.py",
+      "sha256": "7965e4f80ffc95a8aa1780801673097d00e91e0c61f5c5fb982c46698321be7c"
+    },
+    {
+      "path": "skills/video-localization/scripts/scan.py",
+      "sha256": "b42526682996d53d9418f11401c24be946e751f99872866562677b36b03b3dd1"
+    },
+    {
+      "path": "skills/video-localization/scripts/scene.py",
+      "sha256": "932e2c98cbfcd68efd1208d532548d9013b730679587cb3333333a3e30c57356"
+    },
+    {
+      "path": "skills/video-localization/scripts/sheets.py",
+      "sha256": "10448a8ba8fadafaf12afd70f617055cea0c2e6a191ce04aba79b60e2291fec1"
+    },
+    {
+      "path": "skills/video-localization/scripts/timing.py",
+      "sha256": "195f23f2c9e1f7e276481d4ac7410b0d6001a1fd520783a71225f4ed47a81002"
+    },
+    {
+      "path": "skills/video-localization/scripts/timing_axis.py",
+      "sha256": "af7cd025d7697e1182915700bd35c2fdb6b6a993664aaca7fc67811a99d414bd"
+    },
+    {
+      "path": "skills/video-localization/scripts/timing_edit.py",
+      "sha256": "c0d15d2ba91d9ae75208480346d27f0f989403c63e58f138b3f4a0490d057fd6"
+    },
+    {
+      "path": "skills/video-localization/scripts/timing_signal.py",
+      "sha256": "159d10c44abab748d27a227ba2a820d5eed1eb558d02b6260118080e6845e32f"
+    },
+    {
+      "path": "skills/video-localization/scripts/titlefit.py",
+      "sha256": "03d97b66b0853e9d6d0ae3273df1371d6a8c555f3f0435931a9cc7f2c8d3ff66"
+    },
+    {
+      "path": "skills/video-localization/scripts/vl.py",
+      "sha256": "57485264675ec2828dd7fdd6da8344aa7e1c207a2db47981d0deaa70ae9621ef"
+    }
+  ]
+}
